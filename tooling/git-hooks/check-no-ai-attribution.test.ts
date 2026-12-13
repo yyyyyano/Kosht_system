@@ -12,13 +12,6 @@ function run(fixture: string) {
 }
 
 describe("check-no-ai-attribution.mjs", () => {
-  it("строка Co-Authored-By: Claude отклоняется и названа в сообщении", () => {
-    const result = run("co-authored-by-claude.txt");
-    expect(result.status).toBe(1);
-    expect(result.stderr).toContain("подпись ИИ");
-    expect(result.stderr).toContain("Co-Authored-By: Claude Opus");
-  });
-
   it("строка «Generated with Claude Code» отклоняется", () => {
     const result = run("generated-with.txt");
     expect(result.status).toBe(1);

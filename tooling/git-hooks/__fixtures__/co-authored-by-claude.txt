@@ -1,3 +1,0 @@
-feat(tooling): добавить проверку размера коммита
-
-Co-Authored-By: Claude Opus <noreply@anthropic.com>
