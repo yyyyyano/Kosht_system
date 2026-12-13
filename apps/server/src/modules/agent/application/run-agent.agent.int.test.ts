@@ -702,67 +702,11 @@ describe("Явные команды локального чата", () => {
     expect(shown(limit)).toContain("Установил месячный лимит");
   });
 
-  it("объясняет ограничение точного времени, а личное событие на день сохраняет", async () => {
-    const user = newUser();
-    const options = { ...local, classify: () => "off-topic" };
-    const exactTime = await ask(
-      user,
-      "Добавь событие на сегодня в 18:53 покушать блины",
-      [],
-      options,
-    );
-    expect(exactTime.classified).toHaveLength(0);
-    expect(exactTime.calls).toHaveLength(0);
-    expect(outputs(exactTime)).toHaveLength(0);
-    expect(shown(exactTime)).toBe(t("calendarExactTime"));
-
-    const short = "Добавь событие на сегодня";
-    const prompt = await ask(user, short, [], options);
-    expect(shown(prompt)).toBe(t("calendarAskTitle"));
-    expect(outputs(prompt)).toHaveLength(0);
-    const titled = await ask(user, "Оплатить интернет", [], {
-      ...options,
-      history: historyOf(short, prompt),
-    });
-    expect(shown(titled)).toBe(t("calendarEventCreated", { date: formatDate(today()) }));
-
-    const retry = await ask(user, short, [], {
-      ...options,
-      history: historyOf("Добавь событие на сегодня в 18:53 покушать блины", exactTime),
-    });
-    expect(outputs(retry)).toContainEqual(
-      expect.objectContaining({ event: expect.objectContaining({ title: "покушать блины" }) }),
-    );
-
-    const help = await ask(user, "А какие события ты можешь добавить?", [], options);
-    expect(help.calls).toHaveLength(0);
-    expect(shown(help)).toBe(t("calendarHelp"));
-
-    const event = await ask(user, "Добавь событие на сегодня покушать блины", [], options);
-    expect(event.calls).toHaveLength(0);
-    expect(outputs(event)).toContainEqual(
-      expect.objectContaining({
-        event: expect.objectContaining({ title: "покушать блины", on: today(), remindDays: [] }),
-      }),
-    );
-  });
-
-  it("калькулятор получает копейки, календарь и бюджет получают валидные команды", async () => {
+  it("калькулятор получает копейки, бюджет получает валидные команды", async () => {
     const user = newUser();
     const summed = await ask(user, "Посчитай 23,70 рубля плюс 16,85 рубля", [], local);
     expect(outputs(summed)).toContainEqual(expect.objectContaining({ minor: 4055 }));
     expect(shown(summed)).toContain("40,55");
-    const reminder = await ask(user, "Напомни завтра оплатить интернет", [], local);
-    expect(outputs(reminder)).toContainEqual(
-      expect.objectContaining({
-        event: expect.objectContaining({
-          title: "оплатить интернет",
-          on: LocalDate.addDays(today(), 1),
-          remindDays: [0],
-        }),
-      }),
-    );
-    expect(shown(reminder)).toContain("Добавил напоминание");
     const limit = await ask(user, "Установи месячный лимит на такси 100 BYN", [], local);
     expect(outputs(limit)).toContainEqual(
       expect.objectContaining({

@@ -155,55 +155,6 @@ function accountKind(text: string) {
   return "deposit";
 }
 
-const CALENDAR_ENTRY =
-  /^(?:(?<reminder>напомни(?:те)?)|(?:добавь|создай)(?:те)?\s+событие)\s+(?:на\s+)?(?<day>сегодня|завтра)\s*[:,—-]?\s+(?<title>[^?!;\r\n]{1,120}?)[.!]?$/iu;
-const CALENDAR_HELP =
-  /^(?:а\s+)?какие\s+(?:события|напоминания)\s+(?:(?:ты|вы)\s+)?мож(?:ешь|ете)\s+(?:добавить|создать|поставить)[.!?]?$/iu;
-const CLOCK_TIME = /(?:^|\s)(?:в\s+)?\d{1,2}:\d{2}(?!\d)/iu;
-
-const EVENT_WITHOUT_TITLE =
-  /^(?:добавь|создай)(?:те)?\s+событие\s+(?:на\s+)?(сегодня|завтра)[.!?]?$/iu;
-
-export function clarifiedCalendarQuestion(
-  question: string,
-  previous: string,
-  response: string,
-  t: AgentT,
-) {
-  const day = EVENT_WITHOUT_TITLE.exec(question.trim())?.[1]?.toLowerCase();
-  if (day !== undefined && response === t("calendarExactTime")) {
-    const entry = CALENDAR_ENTRY.exec(previous.trim())?.groups;
-    const title = entry?.["title"]?.match(/^в\s+\d{1,2}:\d{2}\s+(.+)$/iu)?.[1];
-    if (entry?.["reminder"] === undefined && entry?.["day"]?.toLowerCase() === day && title)
-      return `Добавь событие на ${day} ${title}`;
-  }
-  const pendingDay = EVENT_WITHOUT_TITLE.exec(previous.trim())?.[1];
-  const title = question.trim();
-  if (
-    pendingDay &&
-    response === t("calendarAskTitle") &&
-    /^[^?!;\r\n]{1,120}$/u.test(title) &&
-    !EVENT_WITHOUT_TITLE.test(title)
-  )
-    return `Добавь событие на ${pendingDay} ${title}`;
-  return undefined;
-}
-
-function calendarCommand(question: string) {
-  const text = question.trim().replace(/^«(.*)»$/u, "$1");
-  if (CALENDAR_HELP.test(text)) return { kind: "help" } as const;
-  const entry = CALENDAR_ENTRY.exec(text)?.groups;
-  if (entry === undefined) return undefined;
-  const title = entry["title"]?.trim() ?? "";
-  if (title === "") return { kind: "help" } as const;
-  if (CLOCK_TIME.test(title)) return { kind: "exactTime" } as const;
-  return {
-    kind: entry["reminder"] === undefined ? "event" : "reminder",
-    tomorrow: entry["day"]?.toLowerCase() === "завтра",
-    title,
-  } as const;
-}
-
 const normalize = (value: string) => value.trim().toLocaleLowerCase("ru").replaceAll("ё", "е");
 
 const labels = createT();
@@ -651,28 +602,6 @@ export async function runLocalCommand(
             rate: ratePercent,
           })
         : t("deductionCalculated"),
-    );
-  }
-
-  if (EVENT_WITHOUT_TITLE.test(matchText)) return done(t("calendarAskTitle"));
-  const calendar = calendarCommand(matchText);
-  if (calendar !== undefined) {
-    if (calendar.kind === "help") return done(t("calendarHelp"));
-    if (calendar.kind === "exactTime") return done(t("calendarExactTime"));
-    const on = calendar.tomorrow ? LocalDate.addDays(today, 1) : today;
-    const result = await call("create_event", {
-      title: calendar.title,
-      on,
-      type: "own",
-      remindDays: calendar.kind === "reminder" ? [0] : [],
-    });
-    const parsed = z.object({ event: z.object({ on: LocalDate.schema }) }).safeParse(result);
-    return done(
-      parsed.success
-        ? t(calendar.kind === "reminder" ? "reminderCreated" : "calendarEventCreated", {
-            date: formatDate(parsed.data.event.on),
-          })
-        : t("commandFailed"),
     );
   }
 

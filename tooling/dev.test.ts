@@ -11,7 +11,7 @@ describe("ADR-0015: процессы make dev", () => {
   const processes = devProcesses(root, "node");
 
   it("api, worker, bot — node --watch с .env; точки входа существуют", () => {
-    for (const role of ["api", "worker", "bot"]) {
+    for (const role of ["api", "worker"]) {
       const proc = processes.find((p) => p.name === role);
       expect(proc?.args.slice(0, 2)).toEqual(["--watch", "--env-file-if-exists=.env"]);
       expect(existsSync(`${root}${proc?.args[2] ?? ""}`)).toBe(true);

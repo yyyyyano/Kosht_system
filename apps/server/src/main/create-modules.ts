@@ -1,3 +1,7 @@
+import {
+  createCalendarCompatibility,
+  createTelegramCompatibility,
+} from "../modules/coursework-integrations.ts";
 // Сборка модулей корня композиции (ARCHITECTURE §3): порядок — топологическая сортировка
 // tooling/architecture/modules.ts, фасады — ровно dependsOn модуля, SystemPlatform (с SystemDb) — только модулям с
 // таблицами system/public. Файл генерирует make new-module — руками не править; сверку с картой делает
@@ -30,7 +34,6 @@ import { createNormTablesModule } from "../modules/norm-tables/index.ts";
 import { createLegalConsultModule } from "../modules/legal-consult/index.ts";
 import { createFinModule } from "../modules/fin/index.ts";
 import { createBudgetsModule } from "../modules/budgets/index.ts";
-import { createCalendarModule } from "../modules/calendar/index.ts";
 import { createTaxModule } from "../modules/tax/index.ts";
 import { createAffordModule } from "../modules/afford/index.ts";
 import { createWeeklyModule } from "../modules/weekly/index.ts";
@@ -39,7 +42,6 @@ import { createXlsExportModule } from "../modules/xls-export/index.ts";
 import { createVoiceModule } from "../modules/voice/index.ts";
 import { createAgentModule } from "../modules/agent/index.ts";
 import { createChatModule } from "../modules/chat/index.ts";
-import { createTelegramModule } from "../modules/telegram/index.ts";
 import { createDemoModule } from "../modules/demo/index.ts";
 import { createQualityModule } from "../modules/quality/index.ts";
 import { createAdminModule } from "../modules/admin/index.ts";
@@ -218,20 +220,7 @@ export function createModules(ports: ModulePorts): readonly ModuleDescriptor[] {
       explain: explainModule.facade,
     },
   });
-  const calendarModule = createCalendarModule({
-    platform: ports.platform,
-    facades: {
-      profile: profileModule.facade,
-      transactions: transactionsModule.facade,
-      recurring: recurringModule.facade,
-      receipts: receiptsModule.facade,
-      normTables: normTablesModule.facade,
-      notifications: notificationsModule.facade,
-      actions: actionsModule.facade,
-      explain: explainModule.facade,
-      tax: taxModule.facade,
-    },
-  });
+  const calendarModule = createCalendarCompatibility(ports.platform.clock);
   const affordModule = createAffordModule({
     platform: ports.platform,
     facades: {
@@ -309,26 +298,7 @@ export function createModules(ports: ModulePorts): readonly ModuleDescriptor[] {
       legalConsult: legalConsultModule.facade,
     },
   });
-  const telegramModule = createTelegramModule({
-    platform: ports.systemPlatform,
-    facades: {
-      files: filesModule.facade,
-      llm: llmModule.facade,
-      categories: categoriesModule.facade,
-      chat: chatModule.facade,
-      agent: agentModule.facade,
-      identity: identityModule.facade,
-      privacy: privacyModule.facade,
-      notifications: notificationsModule.facade,
-      actions: actionsModule.facade,
-      receipts: receiptsModule.facade,
-      statements: statementsModule.facade,
-      voice: voiceModule.facade,
-      dashboard: dashboardModule.facade,
-      budgets: budgetsModule.facade,
-      weekly: weeklyModule.facade,
-    },
-  });
+  const telegramModule = createTelegramCompatibility();
   const demoModule = createDemoModule({
     platform: ports.platform,
     facades: {

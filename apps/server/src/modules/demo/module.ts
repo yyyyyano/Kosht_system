@@ -17,7 +17,7 @@ import type { CategoriesFacade } from "../categories/index.ts";
 import type { MerchantsFacade } from "../merchants/index.ts";
 import type { RecurringFacade } from "../recurring/index.ts";
 import type { BudgetsFacade } from "../budgets/index.ts";
-import type { CalendarFacade } from "../calendar/index.ts";
+import type { CalendarFacade } from "../coursework-integrations.ts";
 import type { WeeklyFacade } from "../weekly/index.ts";
 import { demoRouter } from "./api/router.ts";
 import { makeDemo } from "./application/demo.ts";

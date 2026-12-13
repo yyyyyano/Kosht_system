@@ -11,7 +11,7 @@ import type { TransactionsFacade } from "../transactions/index.ts";
 import type { RecurringFacade } from "../recurring/index.ts";
 import type { FinFacade } from "../fin/index.ts";
 import type { BudgetsFacade } from "../budgets/index.ts";
-import type { CalendarFacade } from "../calendar/index.ts";
+import type { CalendarFacade } from "../coursework-integrations.ts";
 import type { NormTablesFacade } from "../norm-tables/index.ts";
 import type { ProfileFacade } from "../profile/index.ts";
 import type { ExplainFacade } from "../explain/index.ts";

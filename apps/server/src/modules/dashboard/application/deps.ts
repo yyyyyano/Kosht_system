@@ -2,7 +2,7 @@
 import type { Platform } from "../../../platform/module/define-module.ts";
 import type { AccountsFacade } from "../../accounts/index.ts";
 import type { BudgetsFacade } from "../../budgets/index.ts";
-import type { CalendarFacade } from "../../calendar/index.ts";
+import type { CalendarFacade } from "../../coursework-integrations.ts";
 import type { ExplainFacade } from "../../explain/index.ts";
 import type { FinFacade } from "../../fin/index.ts";
 import type { RecurringFacade } from "../../recurring/index.ts";

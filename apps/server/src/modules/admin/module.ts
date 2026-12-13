@@ -16,7 +16,7 @@ import type { LegalBaseFacade } from "../legal-base/index.ts";
 import type { NormTablesFacade } from "../norm-tables/index.ts";
 import type { SystemFacade } from "../system/index.ts";
 import type { QualityFacade } from "../quality/index.ts";
-import type { TelegramFacade } from "../telegram/index.ts";
+import type { TelegramFacade } from "../coursework-integrations.ts";
 import type { DemoFacade } from "../demo/index.ts";
 
 /** Фасады модулей из dependsOn (tooling/architecture/modules.ts). */

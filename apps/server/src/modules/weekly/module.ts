@@ -9,7 +9,7 @@ import {
 import type { IdentityFacade } from "../identity/index.ts";
 import type { TransactionsFacade } from "../transactions/index.ts";
 import type { BudgetsFacade } from "../budgets/index.ts";
-import type { CalendarFacade } from "../calendar/index.ts";
+import type { CalendarFacade } from "../coursework-integrations.ts";
 import type { CategoriesFacade } from "../categories/index.ts";
 import type { RecurringFacade } from "../recurring/index.ts";
 import type { TaxFacade } from "../tax/index.ts";

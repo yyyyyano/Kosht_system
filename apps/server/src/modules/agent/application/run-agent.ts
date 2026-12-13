@@ -35,7 +35,6 @@ import { modelHistory } from "./history.ts";
 import { lawAnswer } from "./law-answer.ts";
 import {
   clarifiedAccountQuestion,
-  clarifiedCalendarQuestion,
   clarifiedLimitQuestion,
   isAccountCreationQuestion,
   isLastMonthFollowUp,
@@ -254,11 +253,7 @@ export function makeRunAgent(d: RunAgentDeps) {
       )
         ? clarifiedAccountQuestion(question, textOf(previousQuestion))
         : undefined;
-    const calendarQuestion =
-      previousReply?.role === "assistant" && previousQuestion?.role === "user"
-        ? clarifiedCalendarQuestion(question, textOf(previousQuestion), textOf(previousReply), t)
-        : undefined;
-    const commandText = accountQuestion ?? clarified ?? calendarQuestion ?? question;
+    const commandText = accountQuestion ?? clarified ?? question;
     const choice = selectToolset({
       text: isAccountCreationQuestion(commandText) ? "Создай счёт" : commandText,
       route: run.page?.route,

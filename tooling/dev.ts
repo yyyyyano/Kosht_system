@@ -25,7 +25,6 @@ export function devProcesses(root: string, node: string = process.execPath): Dev
   return [
     server("api"),
     server("worker"),
-    server("bot"),
     // Хост, порт и прокси — в apps/web/vite.config.ts (strictPort: занят — понятная ошибка, а не другой порт).
     { name: "web", command: node, args: ["node_modules/vite/bin/vite.js"], cwd: `${root}apps/web` },
   ];

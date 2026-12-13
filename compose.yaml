@@ -149,9 +149,6 @@ services:
     <<: *app
     command: ["node", "dist/worker.mjs"]
 
-  bot:
-    <<: *app
-    command: ["node", "dist/bot.mjs"]
 
   # ── models: llama-server (режим роутера) и whisper.cpp — только WITH_MODELS=1; модели скачивает загрузчик приложения
   # (NFR-25) в ./data/models — тот же bind-путь в обоих режимах запуска, как ./data/files (ADR-0015) ──

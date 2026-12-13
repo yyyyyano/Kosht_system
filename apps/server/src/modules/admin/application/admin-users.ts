@@ -4,7 +4,7 @@
 import type { Scope } from "@kosht/kernel";
 import type { IdentityFacade } from "../../identity/index.ts";
 import type { PrivacyFacade } from "../../privacy/index.ts";
-import type { TelegramFacade } from "../../telegram/index.ts";
+import type { TelegramFacade } from "../../coursework-integrations.ts";
 
 export interface AdminUserView {
   readonly id: string;

@@ -1,7 +1,7 @@
 // Зависимости сценариев weekly: порты платформы и фасады соседей из dependsOn (только то, что нужно сценариям).
 import type { Platform } from "../../../platform/module/define-module.ts";
 import type { BudgetsFacade } from "../../budgets/index.ts";
-import type { CalendarFacade } from "../../calendar/index.ts";
+import type { CalendarFacade } from "../../coursework-integrations.ts";
 import type { CategoriesFacade } from "../../categories/index.ts";
 import type { ExplainFacade } from "../../explain/index.ts";
 import type { LlmFacade } from "../../llm/index.ts";
