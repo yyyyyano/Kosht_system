@@ -1,0 +1,41 @@
+# Реальные образцы пользователя (выписки, фото чеков) — никогда в git (SPEC NFR-18)
+samples/
+
+# Секреты и локальная конфигурация
+.env
+.env.*
+!.env.example
+
+# Зависимости, сборка, кэши
+node_modules/
+dist/
+# Сборка сайта для стенда e2e (make e2e).
+dist-e2e/
+build/
+coverage/
+.turbo/
+*.log
+
+# Локальные модели и данные
+/models/
+/data/
+
+# Системное
+.DS_Store
+
+# Секреты (мастер-ключ, пароль БД) — никогда в git (NFR-16). Исключение — код модуля шифрования секретов
+# сервера (apps/server/src/platform/secrets): в нём нет ни одного секрета.
+secrets/
+!/apps/server/src/platform/secrets/
+
+# Дерево маршрутов сайта генерирует TanStack Router (make typecheck, Vite, Vitest) — в git не хранится (T-008).
+apps/web/src/routeTree.gen.ts
+# Отчёты Playwright (make e2e).
+e2e/test-results/
+e2e/playwright-report/
+
+# Инструкции и настройки агентов (Claude Code) и курсовой документ — только локально, в git и на GitHub не попадают
+# (решение пользователя 2026-10-31). Паспорта модулей CLAUDE.md живут на диске и правятся как раньше, но не коммитятся.
+/.claude/
+CLAUDE.md
+/*.docx

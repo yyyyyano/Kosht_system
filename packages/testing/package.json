@@ -1,0 +1,26 @@
+{
+  "name": "@kosht/testing",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./db": "./src/db.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-sdk/provider": "catalog:",
+    "@kosht/kernel": "workspace:*",
+    "ai": "catalog:",
+    "pg": "catalog:",
+    "yauzl": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/pg": "catalog:",
+    "@types/yauzl": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,331 @@
+/* .st-* из design/screens/Settings.dc.html: вкладки, карточки разделов, строка «иконка — адрес — статус». ≤ 860 px —
+   поля 16. */
+.body {
+  width: 100%;
+  max-width: 980px;
+  padding: var(--s-28) var(--s-32) var(--s-120);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-20);
+  padding-top: var(--s-20);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-14);
+  padding: var(--s-20);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+.form[hidden] {
+  display: none;
+}
+
+.profileCards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-20);
+}
+
+.courseworkProfile {
+  padding: 0 var(--s-20);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.courseworkProfile > .card {
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.courseworkProfile > .card + .card {
+  border-top: 1px solid var(--line);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-12) var(--s-14);
+}
+
+.rowIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  color: var(--ink-2);
+}
+
+.rowText {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.address {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.hint,
+.text {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-8) var(--s-16);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-4);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.ok,
+.error {
+  display: flex;
+  gap: var(--s-10);
+  margin: 0;
+  padding: var(--s-12) var(--s-14);
+  border-radius: var(--r-md);
+  font-size: 14px;
+}
+
+.ok > svg,
+.error > svg {
+  flex: none;
+}
+
+.ok {
+  background: var(--income-soft);
+  color: var(--income);
+}
+
+.error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+@media (max-width: 860px) {
+  .body {
+    padding-left: var(--s-16);
+    padding-right: var(--s-16);
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-14);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-14);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-10);
+  margin: 0;
+  padding: var(--s-14) var(--s-16);
+  border-radius: var(--r-lg);
+  background: var(--brand-soft);
+  font-size: 14px;
+}
+
+.banner > svg {
+  flex: none;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.matrix th,
+.matrix td {
+  padding: var(--s-12);
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.matrix thead th {
+  border-top: 0;
+  background: var(--surface-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.matrix tbody th {
+  font-weight: 400;
+}
+
+.kindTitle {
+  display: block;
+  font-weight: 600;
+}
+
+/* «Конфиденциальность» и «Мои данные» (.set-* макета): заголовок с бейджем, шапка карточки со ссылкой, пример
+   маскирования в две колонки (на телефоне — одна), кнопки окна справа, опасная карточка удаления. */
+.titleLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-8);
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-8) var(--s-16);
+}
+
+.maskGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--s-12);
+}
+
+.maskBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  padding: var(--s-12) var(--s-14);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  overflow-wrap: anywhere;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-8);
+}
+
+.danger {
+  border-color: var(--danger-soft);
+}
+
+.dangerIcon {
+  border-color: var(--danger-soft);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.fileRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-10) var(--s-14);
+  padding: var(--s-12) var(--s-14);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.fileName {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.list {
+  margin: 0;
+  padding-left: var(--s-20);
+  font-size: 14px;
+}
+
+.dangerButton {
+  color: var(--danger);
+  border-color: var(--danger-soft);
+}
+
+/* История согласий: на телефоне ячейки уже, длинные слова переносятся — таблица без своей прокрутки. */
+.history th[scope="row"] {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .history th,
+  .history td {
+    padding: var(--s-8);
+  }
+}
+
+/* «Пароль был сброшен администратором» (AUTH-05): предупреждение над карточками профиля. */
+.warnNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s-12) var(--s-14);
+  padding: var(--s-14) var(--s-16);
+  border-radius: var(--r-lg);
+  background: var(--danger-soft);
+}
+
+.warnNote > svg {
+  flex: none;
+}
+
+.weeklyForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-16);
+  align-items: end;
+}
+
+@media (max-width: 860px) {
+  .weeklyForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

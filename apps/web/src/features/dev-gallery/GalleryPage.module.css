@@ -1,0 +1,167 @@
+/* Раскладка витрины: секции-карточки на фоне страницы (.k-body, .card из design/kit.css). */
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-20);
+  width: 100%;
+  max-width: 1260px;
+  padding: var(--s-28) var(--s-32) var(--s-120);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-16);
+  padding: var(--s-20);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--kit-shadow-card);
+  min-width: 0;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s-16);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-16);
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+.stateLabel {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.caption {
+  text-align: left;
+  padding-bottom: var(--s-8);
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.table th {
+  padding: var(--s-10) var(--s-12);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-align: left;
+}
+
+.table td {
+  padding: var(--s-12);
+  border-bottom: 1px solid var(--line);
+}
+
+.table td:last-child,
+.table th:last-child {
+  text-align: right;
+}
+
+.note {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.list {
+  margin: 0;
+  padding-left: var(--s-20);
+}
+
+.shellDemo {
+  display: flex;
+  min-height: 640px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.phoneDemo {
+  max-width: 390px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+/* Круглая кнопка «Чек» (.ph-fab каркаса телефона); её встроит задача чеков (T-028). */
+.scan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-4);
+  padding: 0 0 var(--s-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.scanIcon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: var(--r-pill);
+  border: 4px solid var(--surface);
+  background: var(--brand);
+  color: var(--kit-on-dark);
+  box-shadow: var(--kit-shadow-fab);
+}
+
+@media (max-width: 860px) {
+  .body {
+    padding-left: var(--s-16);
+    padding-right: var(--s-16);
+  }
+
+  .shellDemo {
+    min-height: 0;
+  }
+}
+
+/* Подложка для знака на тёмной хвое (панель бренда входа). */
+.darkSwatch {
+  display: inline-flex;
+  padding: var(--s-12) var(--s-16);
+  border-radius: var(--r-md);
+  background: var(--brand-ink);
+}

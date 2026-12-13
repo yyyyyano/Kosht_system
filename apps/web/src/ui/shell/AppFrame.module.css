@@ -1,0 +1,43 @@
+/* .k-app, .k-main из design/kit.css. */
+.app {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.main {
+  position: relative;
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Угол верхней панели: колокольчик справа на уровне заголовка; PageHeader оставляет под него место. */
+.withCorner {
+  --k-corner: calc(var(--s-40) + var(--s-24) + var(--s-40) + var(--s-12));
+}
+
+.corner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  position: absolute;
+  top: var(--s-18);
+  right: var(--s-32);
+  z-index: 2;
+}
+
+@media (max-width: 860px) {
+  .corner {
+    right: var(--s-16);
+  }
+}
+
+/* Телефон: последний блок не прячется под нижнюю панель (84 px). */
+@media (max-width: 760px) {
+  .main {
+    padding-bottom: var(--s-120);
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "@kosht/web",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./src/ui/theme/index.ts",
+    "./src/ui/theme/fonts.ts"
+  ],
+  "scripts": {
+    "generate": "tsr generate",
+    "typecheck": "tsc -p tsconfig.json",
+    "dev": "vite",
+    "build": "vite build",
+    "build:e2e": "vite build --mode e2e",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ai-sdk/react": "catalog:",
+    "@fontsource-variable/literata": "catalog:",
+    "@fontsource-variable/onest": "catalog:",
+    "@kosht/contract": "workspace:*",
+    "@kosht/i18n": "workspace:*",
+    "@kosht/kernel": "workspace:*",
+    "@mantine/core": "catalog:",
+    "@mantine/dates": "catalog:",
+    "@mantine/form": "catalog:",
+    "@mantine/hooks": "catalog:",
+    "@orpc/client": "catalog:",
+    "@orpc/contract": "catalog:",
+    "@orpc/openapi-client": "catalog:",
+    "@orpc/tanstack-query": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "@tanstack/react-router": "catalog:",
+    "ai": "catalog:",
+    "dayjs": "catalog:",
+    "i18next": "catalog:",
+    "lucide-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-i18next": "catalog:",
+    "react-markdown": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@tanstack/router-cli": "catalog:",
+    "@tanstack/router-plugin": "catalog:",
+    "@testing-library/jest-dom": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@testing-library/user-event": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "jsdom": "catalog:",
+    "msw": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

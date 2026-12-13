@@ -1,0 +1,302 @@
+/* .au-wrap, .au-brand, .au-pitch, .au-points, .au-priv, .au-side, .au-card, .au-alert, .au-foot из
+   design/screens/Login.dc.html; ≤ 960 px — панель бренда сверху и короче (как в макете). Отступы — ближайшие из
+   шкалы --s-* (44/48 макета → 40). */
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.brand {
+  position: relative;
+  flex: 0 0 460px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-32);
+  padding: var(--s-40) var(--s-40) var(--s-40);
+  background: var(--brand-ink);
+  color: var(--kit-nav-text);
+  overflow: hidden;
+}
+
+.pitch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-12);
+  max-width: 420px;
+}
+
+.pitchTitle {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.18;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  color: var(--kit-on-dark);
+  text-wrap: balance;
+}
+
+.pitchText {
+  margin: 0;
+  font-size: 16px;
+  color: var(--kit-side-text);
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-18);
+  max-width: 420px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  gap: var(--s-14);
+  align-items: flex-start;
+}
+
+.pointIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  background: var(--kit-nav-hover);
+  color: var(--amber);
+}
+
+.pointTitle {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--kit-on-dark);
+}
+
+.pointText {
+  display: block;
+  margin-top: var(--s-2);
+  font-size: 14px;
+  color: var(--kit-side-text);
+}
+
+.privacy {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  margin: auto 0 0;
+  font-size: 13.5px;
+  color: var(--kit-side-text);
+}
+
+.side {
+  flex: 999 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-20);
+  padding: var(--s-40) var(--s-24);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-18);
+  width: 100%;
+  max-width: 440px;
+  padding: var(--s-32);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--s-20);
+  box-shadow: var(--kit-shadow-card);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+.title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-16);
+}
+
+.error,
+.ok {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-10);
+  margin: 0;
+  padding: var(--s-12) var(--s-14);
+  border-radius: var(--r-md);
+  font-size: 14px;
+}
+
+.error > svg,
+.ok > svg,
+.privacy > svg {
+  flex: none;
+}
+
+.error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.ok {
+  background: var(--income-soft);
+  color: var(--income);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-8) var(--s-20);
+  font-size: 13.5px;
+}
+
+.footer a {
+  color: var(--ink-2);
+}
+
+@media (max-width: 960px) {
+  /* Две строки (панель над формой): высоту не делить между ними поровну. */
+  .wrap {
+    align-content: flex-start;
+  }
+
+  .brand {
+    flex-basis: 100%;
+    gap: var(--s-16);
+    padding: var(--s-24) var(--s-20);
+  }
+
+  .pitchTitle {
+    font-size: 22px;
+  }
+
+  .pitchText,
+  .points {
+    display: none;
+  }
+
+  .privacy {
+    margin-top: 0;
+  }
+
+  .side {
+    padding: var(--s-28) var(--s-16);
+  }
+
+  .card {
+    padding: var(--s-24) var(--s-20);
+  }
+}
+
+/* «Уже есть аккаунт? Войти» / «Нет аккаунта? Зарегистрироваться» (.au-switch макета). */
+.switch {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.switch a {
+  font-weight: 600;
+  color: var(--brand);
+}
+
+/* «Забыли пароль?» и «Войти с кодом восстановления» под формой входа. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-8) var(--s-16);
+  font-size: 14px;
+}
+
+.links a {
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.icon {
+  color: var(--brand);
+}
+
+/* «Нет доступа к почте?» (.au-help макета): рамка с подсказкой. */
+.help {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-12) var(--s-14);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  font-size: 14px;
+}
+
+.help p {
+  margin: 0;
+}
+
+.help a {
+  color: var(--brand);
+}
+
+.helpTitle {
+  font-weight: 600;
+}
+
+/* «или» перед демо-входом (.au-div макета): линии по бокам. */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* Кнопка «Войти как демо-пользователь» с подписью под ней. */
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+}
+
+.hint {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-2);
+}

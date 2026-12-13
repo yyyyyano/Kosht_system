@@ -1,0 +1,552 @@
+/* .adm-* из design/screens/Admin.dc.html: плашка PRIV-07, вкладки-ссылки, карточки, таблица пользователей (на телефоне —
+   строки карточками, без прокрутки страницы), меню действий. ≤ 860 px — поля 16. */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-20);
+  width: 100%;
+  max-width: 1160px;
+  padding: var(--s-28) var(--s-32) var(--s-120);
+}
+
+.banner,
+.note,
+.warn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-10);
+  margin: 0;
+  padding: var(--s-14) var(--s-16);
+  border-radius: var(--r-lg);
+  font-size: 14px;
+}
+
+.banner > svg,
+.note > svg,
+.warn > svg {
+  flex: none;
+  margin-top: var(--s-2);
+}
+
+.banner,
+.note {
+  background: var(--brand-soft);
+}
+
+.warn {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4) var(--s-8);
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s-14);
+  border-bottom: 2px solid transparent;
+  color: var(--ink-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tab[aria-current="page"] {
+  border-bottom-color: var(--brand);
+  color: var(--ink);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--s-20);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-14);
+  min-width: 0;
+  padding: var(--s-20);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-8) var(--s-16);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.subTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.hint {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.ok,
+.error {
+  display: flex;
+  gap: var(--s-10);
+  margin: 0;
+  padding: var(--s-12) var(--s-14);
+  border-radius: var(--r-md);
+  font-size: 14px;
+}
+
+.ok {
+  background: var(--income-soft);
+  color: var(--income);
+}
+
+.error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th,
+.table td {
+  padding: var(--s-12);
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  border-top: 0;
+  background: var(--surface-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.table tbody th {
+  font-weight: 400;
+}
+
+.mono {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-6);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.tag {
+  padding: 0 var(--s-8);
+  border-radius: var(--r-pill);
+  background: var(--brand-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--s-14);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-8) var(--s-16);
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-8);
+}
+
+.link {
+  overflow-wrap: anywhere;
+}
+
+/* «Провайдеры ИИ»: цепочка по задаче — нумерованный список строк «модель · включение · связь». */
+.chain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chainRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-8) var(--s-12);
+  padding: var(--s-12);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.position {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.chainText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chainActions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-4) var(--s-8);
+}
+
+.chainActions > span {
+  margin-right: auto;
+}
+
+.keyRow,
+.modelForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-10);
+  padding-top: var(--s-14);
+  border-top: 1px solid var(--line);
+}
+
+.fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8) var(--s-16);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fieldset > .fields {
+  width: 100%;
+}
+
+.fieldset legend {
+  margin-bottom: var(--s-6);
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* «Запросы к ИИ»: период, плитки показателей, полосы долей и лимитов. */
+.segments {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s-14);
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.segment[aria-current="page"] {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-12);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--s-16);
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-4) var(--s-12);
+  font-size: 14px;
+}
+
+.barRow progress,
+.barRow .track {
+  grid-column: 1 / -1;
+}
+
+.bar {
+  width: 100%;
+  height: 10px;
+  appearance: none;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.bar::-webkit-progress-bar {
+  background: var(--surface-2);
+}
+
+.bar::-webkit-progress-value {
+  background: var(--brand);
+  border-radius: var(--r-pill);
+}
+
+.bar::-moz-progress-bar {
+  background: var(--brand);
+}
+
+.priceInputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--s-10);
+}
+
+@media (max-width: 860px) {
+  .body {
+    padding-left: var(--s-16);
+    padding-right: var(--s-16);
+  }
+
+  /* Таблица — строками-карточками: заголовок столбца — подписью перед значением. */
+  .stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .stack tr {
+    display: grid;
+    gap: var(--s-6);
+    padding: var(--s-12) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .stack th,
+  .stack td {
+    display: block;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .stack td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--ink-2);
+    font-size: 13px;
+  }
+}
+
+.limitGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-12);
+}
+
+.localRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+  padding: var(--s-12);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+/* «Законы»: подвкладки-кнопки, фильтры состояний, строки действий, прогресс. */
+.segment[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+button.segment {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+button.segment[aria-pressed="true"] {
+  background: var(--surface);
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8);
+  justify-content: flex-end;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-6);
+  min-height: 44px;
+  padding: 0 var(--s-14);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pill[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-8) var(--s-16);
+  align-items: center;
+  margin: 0;
+}
+
+.dl dt {
+  color: var(--ink-2);
+}
+
+.dl dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.cell {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.small {
+  display: block;
+  margin-top: var(--s-4);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-12);
+}
+
+/* fieldset без рамки: группа кнопок-переключателей (legend скрыта для глаз, но читается программой чтения). */
+.group {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+}
+
+fieldset.pills {
+  padding: 0;
+}

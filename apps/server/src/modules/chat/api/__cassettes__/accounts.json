@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "scenario": "chat/accounts",
+  "steps": [
+    {
+      "kind": "stream",
+      "fingerprint": "5663d2663d297760",
+      "parts": [
+        {
+          "delayMs": 0,
+          "part": {
+            "type": "stream-start",
+            "warnings": []
+          }
+        },
+        {
+          "delayMs": 1,
+          "part": {
+            "type": "tool-input-start",
+            "id": "call-1",
+            "toolName": "list_accounts"
+          }
+        },
+        {
+          "delayMs": 0,
+          "part": {
+            "type": "tool-input-delta",
+            "id": "call-1",
+            "delta": "{}"
+          }
+        },
+        {
+          "delayMs": 0,
+          "part": {
+            "type": "tool-input-end",
+            "id": "call-1"
+          }
+        },
+        {
+          "delayMs": 0,
+          "part": {
+            "type": "tool-call",
+            "toolCallId": "call-1",
+            "toolName": "list_accounts",
+            "input": "{}"
+          }
+        },
+        {
+          "delayMs": 1,
+          "part": {
+            "type": "finish",
+            "finishReason": {
+              "unified": "tool-calls"
+            },
+            "usage": {
+              "inputTokens": {
+                "total": 468,
+                "noCache": 468
+              },
+              "outputTokens": {
+                "total": 1,
+                "text": 1
+              }
+            },
+            "providerMetadata": {
+              "kosht": {
+                "model": "test/scripted",
+                "unavailable": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "stream",
+      "fingerprint": "5422932e5100b572",
+      "parts": [
+        {
+          "delayMs": 0,
+          "part": {
+            "type": "stream-start",
+            "warnings": []
+          }
+        },
+        {
+          "delayMs": 0,
+          "part": {
+            "type": "text-start",
+            "id": "text-1"
+          }
+        },
+        {
+          "delayMs": 0,
+          "part": {
+            "type": "text-delta",
+            "id": "text-1",
+            "delta": "Вот "
+          }
+        },
+        {
+          "delayMs": 300,
+          "part": {
+            "type": "text-delta",
+            "id": "text-1",
+            "delta": "ваши "
+          }
+        },
+        {
+          "delayMs": 301,
+          "part": {
+            "type": "text-delta",
+            "id": "text-1",
+            "delta": "счета: "
+          }
+        },
+        {
+          "delayMs": 301,
+          "part": {
+            "type": "text-delta",
+            "id": "text-1",
+            "delta": "остаток "
+          }
+        },
+        {
+          "delayMs": 300,
+          "part": {
+            "type": "text-delta",
+            "id": "text-1",
+            "delta": "каждого "
+          }
+        },
+        {
+          "delayMs": 300,
+          "part": {
+            "type": "text-delta",
+            "id": "text-1",
+            "delta": "— "
+          }
+        },
+        {
+          "delayMs": 300,
+          "part": {
+            "type": "text-delta",
+            "id": "text-1",
+            "delta": "на "
+          }
+        },
+        {
+          "delayMs": 301,
+          "part": {
+            "type": "text-delta",
+            "id": "text-1",
+            "delta": "карточке "
+          }
+        },
+        {
+          "delayMs": 301,
+          "part": {
+            "type": "text-delta",
+            "id": "text-1",
+            "delta": "ниже."
+          }
+        },
+        {
+          "delayMs": 0,
+          "part": {
+            "type": "text-end",
+            "id": "text-1"
+          }
+        },
+        {
+          "delayMs": 0,
+          "part": {
+            "type": "finish",
+            "finishReason": {
+              "unified": "stop"
+            },
+            "usage": {
+              "inputTokens": {
+                "total": 631,
+                "noCache": 631
+              },
+              "outputTokens": {
+                "total": 13,
+                "text": 13
+              }
+            },
+            "providerMetadata": {
+              "kosht": {
+                "model": "test/scripted",
+                "unavailable": []
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

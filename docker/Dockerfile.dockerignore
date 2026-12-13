@@ -1,0 +1,19 @@
+# Контекст сборки образа (docker/Dockerfile) — белый список: в образ не попадут .env, secrets/, samples/, data/,
+# models/ (NFR-16, NFR-18) и прочее, чего сборке не нужно.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!patches/
+# Тарболл SheetJS CE с cdn.sheetjs.com (xlsx в npm заброшен на 0.18.5 с уязвимостями; T-025): npm-зависимость file:.
+!vendor/
+!tooling/tsconfig.base.json
+!apps/server/
+!apps/web/
+!packages/
+!e2e/package.json
+**/node_modules
+**/dist
+**/dist-e2e
+**/.turbo
+apps/web/src/routeTree.gen.ts
